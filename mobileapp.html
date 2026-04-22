@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile App Development - Tech Company</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            color: #3498db;
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        header a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #3498db;
+            transition: width 0.3s ease;
+        }
+
+        header a:hover::after {
+            width: 100%;
+        }
+
+        header a:hover {
+            color: #3498db;
+        }
+
+        .banner {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .banner h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .banner p {
+            font-size: 1.2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .service-hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 60px;
+            align-items: center;
+        }
+
+        .service-hero-content h2 {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .service-hero-image {
+            text-align: center;
+            font-size: 8rem;
+        }
+
+        .platform-section {
+            background: #f8f9fa;
+            padding: 60px;
+            border-radius: 20px;
+            margin-bottom: 60px;
+        }
+
+        .platform-section h2 {
+            text-align: center;
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 40px;
+        }
+
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .platform-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .platform-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .platform-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .features-section {
+            margin-bottom: 60px;
+        }
+
+        .features-section h2 {
+            text-align: center;
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 40px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .app-types {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 60px;
+            border-radius: 20px;
+            margin-bottom: 60px;
+        }
+
+        .app-types h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+        }
+
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .type-item {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .price-section {
+            background: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%);
+            color: white;
+            padding: 60px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: white;
+            color: #1a252f;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+        }
+
+        footer {
+            background: #1a252f;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links a {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #f5576c;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .service-hero {
+                grid-template-columns: 1fr;
+            }
+
+            .platform-section, .app-types, .price-section {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <div class="logo">Tech<span>Company</span></div>
+        <div class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="tentang.html">Tentang</a>
+            <a href="kontak.html">Kontak</a>
+        </div>
+    </nav>
+</header>
+
+<div class="banner">
+    <h1>Mobile App Development</h1>
+    <p>Aplikasi Mobile Canggih untuk iOS & Android</p>
+</div>
+
+<div class="container">
+    <div class="service-hero">
+        <div class="service-hero-content">
+            <h2>Hadirkan Aplikasi Mobile untuk Bisnis Anda</h2>
+            <p>Kami mengembangkan aplikasi mobile berkualitas tinggi yang akan membantu bisnis Anda menjangkau lebih banyak pelanggan. Dengan pengalaman terbaik dan performa optimal, aplikasi Anda akan sukses di Google Play dan App Store.</p>
+        </div>
+        <div class="service-hero-image">
+            📱
+        </div>
+    </div>
+
+    <div class="platform-section">
+        <h2>📱 Platform yang Didukung</h2>
+        <div class="platform-grid">
+            <div class="platform-card">
+                <div class="platform-icon">🤖</div>
+                <h3>Android</h3>
+                <p>Native Android dengan Kotlin/Java</p>
+            </div>
+            <div class="platform-card">
+                <div class="platform-icon">🍎</div>
+                <h3>iOS</h3>
+                <p>Native iOS dengan Swift</p>
+            </div>
+            <div class="platform-card">
+                <div class="platform-icon">⚡</div>
+                <h3>Cross Platform</h3>
+                <p>React Native & Flutter untuk kedua platform</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="features-section">
+        <h2>✅ Fitur Unggulan</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>🔐 Autentikasi</h3>
+                <p>Login dengan email, Google, atau Facebook</p>
+            </div>
+            <div class="feature-card">
+                <h3>💳 Pembayaran</h3>
+                <p>Integrasi berbagai metode pembayaran</p>
+            </div>
+            <div class="feature-card">
+                <h3>🔔 Notifikasi</h3>
+                <p>Push notification real-time</p>
+            </div>
+            <div class="feature-card">
+                <h3>🗺️ Maps & Location</h3>
+                <p>Integrasi peta dan tracking lokasi</p>
+            </div>
+            <div class="feature-card">
+                <h3>📷 Kamera & Gallery</h3>
+                <p>Akses kamera dan galeri foto</p>
+            </div>
+            <div class="feature-card">
+                <h3>📊 Dashboard Admin</h3>
+                <p>Sistem manajemen backend lengkap</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-types">
+        <h2>🎯 Jenis Aplikasi yang Kami Buat</h2>
+        <div class="types-grid">
+            <div class="type-item">🛍️ E-commerce</div>
+            <div class="type-item">💬 Social Media</div>
+            <div class="type-item">🚗 On-demand Service</div>
+            <div class="type-item">📚 E-learning</div>
+            <div class="type-item">🏋️ Health & Fitness</div>
+            <div class="type-item">💰 Finance & Banking</div>
+            <div class="type-item">🏨 Travel & Hotel</div>
+            <div class="type-item">🎮 Gaming</div>
+        </div>
+    </div>
+
+    <div class="price-section">
+        <h2>Wujudkan Aplikasi Mobile Anda</h2>
+        <div class="price">Rp 15.000.000</div>
+        <p>Harga mulai dari, tergantung fitur dan platform yang dipilih</p>
+        <a href="kontak.html" class="btn-primary">Konsultasi Gratis →</a>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-content">
+        <p>© 2026 Tech Company. All Rights Reserved.</p>
+        <div class="social-links">
+            <a href="#">📘 Facebook</a>
+            <a href="#">🐦 Twitter</a>
+            <a href="#">📸 Instagram</a>
+            <a href="#">💼 LinkedIn</a>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
